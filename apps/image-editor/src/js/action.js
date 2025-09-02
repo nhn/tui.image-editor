@@ -20,6 +20,7 @@ export default {
       text: this._textAction(),
       mask: this._maskAction(),
       draw: this._drawAction(),
+      highlights: this._highlightsAction(),
       icon: this._iconAction(),
       filter: this._filterAction(),
       history: this._historyAction(),
@@ -250,6 +251,28 @@ export default {
           } else {
             this.startDrawingMode('LINE_DRAWING', settings);
           }
+        },
+        setColor: (color) => {
+          this.setBrush({
+            color,
+          });
+        },
+      },
+      this._commonAction()
+    );
+  },
+
+  /**
+   * HIGHLIGHT_LINE Action
+   * @returns {Object} actions for ui draw
+   * @private
+   */
+  _highlightsAction() {
+    return extend(
+      {
+        setHighlightsMode: (type, settings) => {
+          this.stopDrawingMode();
+          this.startDrawingMode('HIGHLIGHT_LINE', settings);
         },
         setColor: (color) => {
           this.setBrush({
@@ -565,6 +588,11 @@ export default {
           if (this.ui.submenu !== 'draw') {
             this.ui.changeMenu('draw', false, false);
             this.ui.draw.changeStandbyMode();
+          }
+        } else if (obj.type === 'highlight-line') {
+          if (this.ui.submenu !== 'highlights') {
+            this.ui.changeMenu('highlights', false, false);
+            this.ui.highlights.changeStandbyMode();
           }
         } else if (['i-text', 'text'].indexOf(obj.type) > -1) {
           if (this.ui.submenu !== 'text') {
