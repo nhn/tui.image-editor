@@ -1376,6 +1376,51 @@ class ImageEditor {
   }
 
   /**
+   * Get only background image, or without shapes
+   */
+  getImageOnly() {
+    this.hideAllObjects(true);
+    const backgroundImage = this.toDataURL();
+    this.hideAllObjects(false);
+
+    return backgroundImage;
+  }
+
+  /**
+   * Hide or Unhide all added objects
+   * @param {boolean} yes - true for hide, false for unhide
+   * @example
+   * imageEditor.hideAllObjects(true);
+   */
+  hideAllObjects(yes) {
+    return this._graphics.hideObjects(yes);
+  }
+
+  /**
+   * Get all added objects
+   */
+  getAllObjects() {
+    const cnvs = this._graphics.getCanvas();
+    const allObjects = cnvs.getObjects();
+    const g = this._graphics;
+    const result = [];
+    allObjects.forEach((o) => {
+      const o1 = g.createObjectProperties(o);
+      if (o1 !== null) {
+        result.push(o1);
+      }
+    });
+
+    const ajson = cnvs.toJSON();
+    for (let index = 0; index < result.length; index += 1) {
+      ajson.objects[index].id = result[index].id;
+    }
+    result.push(ajson);
+
+    return ajson.objects;
+  }
+
+  /**
    * Register custom icons
    * @param {{iconType: string, pathValue: string}} infos - Infos to register icons
    * @example

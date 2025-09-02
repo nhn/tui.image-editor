@@ -264,6 +264,7 @@ declare namespace tuiImageEditor {
     constructor(wrapper: string | Element, options: IOptions);
     public ui: UI;
 
+    public getImageOnly(): string;
     public addIcon(type: string, options?: IIconOptions): Promise<IObjectProps>;
     public addImageObject(imgUrl: string): Promise<void>;
     public addShape(type: string, options?: IShapeOptions): Promise<IObjectProps>;
