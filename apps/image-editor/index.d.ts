@@ -1,4 +1,4 @@
-// Type definitions for TOAST UI Image Editor v3.15.2
+// Type definitions for TOAST UI Image Editor v3.15.3
 // TypeScript Version: 3.2.2
 
 declare namespace tuiImageEditor {
@@ -264,6 +264,7 @@ declare namespace tuiImageEditor {
     constructor(wrapper: string | Element, options: IOptions);
     public ui: UI;
 
+    public hideAllObjects(yes: boolean): void;
     public addIcon(type: string, options?: IIconOptions): Promise<IObjectProps>;
     public addImageObject(imgUrl: string): Promise<void>;
     public addShape(type: string, options?: IShapeOptions): Promise<IObjectProps>;
