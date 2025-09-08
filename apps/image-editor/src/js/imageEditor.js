@@ -1376,6 +1376,27 @@ class ImageEditor {
   }
 
   /**
+   * Get only background image, or without shapes
+   */
+  getImageOnly() {
+    this.hideAllObjects(true);
+    const backgroundImage = this.toDataURL();
+    this.hideAllObjects(false);
+
+    return backgroundImage;
+  }
+
+  /**
+   * Hide or Unhide all added objects
+   * @param {boolean} yes - true for hide, false for unhide
+   * @example
+   * imageEditor.hideAllObjects(true);
+   */
+  hideAllObjects(yes) {
+    return this._graphics.hideObjects(yes);
+  }
+
+  /**
    * Register custom icons
    * @param {{iconType: string, pathValue: string}} infos - Infos to register icons
    * @example
