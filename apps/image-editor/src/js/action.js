@@ -554,7 +554,6 @@ export default {
           this.ui.changeHelpButtonEnabled('reset', false);
         }
         this.ui.resizeEditor();
-        this._enableDisableHideUnhide();
       },
       redoStackChanged: (length) => {
         if (length) {
@@ -563,7 +562,6 @@ export default {
           this.ui.changeHelpButtonEnabled('redo', false);
         }
         this.ui.resizeEditor();
-        this._enableDisableHideUnhide();
       },
       /* eslint-disable complexity */
       objectActivated: (obj) => {
@@ -603,7 +601,6 @@ export default {
             this.ui.changeMenu('icon', false, false);
           }
           this.ui.icon.setIconPickerColor(obj.fill);
-          this._enableDisableHideUnhide();
         }
       },
       /* eslint-enable complexity */
@@ -617,7 +614,6 @@ export default {
         }).then(() => {
           this.changeCursor('default');
         });
-        this._enableDisableHideUnhide();
       },
       addObjectAfter: (obj) => {
         if (obj.type === 'icon') {
@@ -626,7 +622,6 @@ export default {
           this.ui.shape.setMaxStrokeValue(Math.min(obj.width, obj.height));
           this.ui.shape.changeStandbyMode();
         }
-        this._enableDisableHideUnhide();
       },
       objectScaled: (obj) => {
         if (['i-text', 'text'].indexOf(obj.type) > -1) {
@@ -642,7 +637,6 @@ export default {
             this.ui.shape.setStrokeValue(height);
           }
         }
-        this._enableDisableHideUnhide();
       },
       selectionCleared: () => {
         this.activeObjectId = null;
@@ -651,7 +645,6 @@ export default {
         } else if (!includes(['draw', 'crop', 'resize'], this.ui.submenu)) {
           this.stopDrawingMode();
         }
-        this._enableDisableHideUnhide();
       },
     });
   },
@@ -712,12 +705,5 @@ export default {
    */
   mixin(ImageEditor) {
     extend(ImageEditor.prototype, this);
-  },
-
-  /**
-   * Set menu enable disable
-   */
-  _enableDisableHideUnhide() {
-    // this.ui.changeHelpButtonEnabled('hideunhide', this._graphics.hasObjects());
   },
 };

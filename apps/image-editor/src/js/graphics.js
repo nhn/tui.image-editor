@@ -234,12 +234,6 @@ class Graphics {
     return this._canvas.contains(target);
   }
 
-  hasObjects() {
-    const getAllObjects = this._canvas.getObjects().slice();
-
-    return getAllObjects.length > 0;
-  }
-
   /**
    * Hide or Unhide the added objects
    * @param {boolean} yes - yes to hide and no to unhide
