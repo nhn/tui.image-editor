@@ -235,6 +235,21 @@ class Graphics {
   }
 
   /**
+   * Hide or Unhide the added objects
+   * @param {boolean} yes - yes to hide and no to unhide
+   */
+  hideObjects(yes) {
+    const getAllObjects = this._canvas.getObjects().slice();
+    getAllObjects.forEach((o) => {
+      o.set({ visible: !yes });
+      o.selectable = !yes;
+      o.hasControls = !yes;
+      o.hasBorders = !yes;
+    });
+    this._canvas.renderAll();
+  }
+
+  /**
    * Gets all objects or group
    * @returns {Array} all objects, shallow copy
    */

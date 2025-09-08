@@ -19,6 +19,12 @@ export const COMMAND_HELP_MENUS = ['history', 'undo', 'redo', 'reset'];
 export const DELETE_HELP_MENUS = ['delete', 'deleteAll'];
 
 /**
+ * Help features for Hide Unhide
+ * @type {Array.<string>}
+ */
+export const HIDE_UNHIDE_MENU = ['hideunhide'];
+
+/**
  * Editor help features
  * @type {Array.<string>}
  */

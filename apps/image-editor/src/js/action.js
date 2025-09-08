@@ -180,6 +180,29 @@ export default {
           this.deactivateAll();
           toggleHandMode();
         },
+        hideunhide: (e) => {
+          if (!this._graphics.hasObjects()) {
+            this.ui.changeHelpButtonEnabled('hideunhide', false);
+
+            return;
+          }
+          this.ui.changeHelpButtonEnabled('hideunhide', true);
+
+          const { children } = e.currentTarget.firstChild;
+          Array.from(children).forEach((useElement) => {
+            const currentHref = useElement.getAttribute('xlink:href');
+            e.currentTarget.style.width = '128px';
+            if (currentHref === '#ic-hideunhide') {
+              useElement.setAttribute('xlink:href', '#ic-hideunhide-off');
+              e.currentTarget.setAttribute('tooltip-content', 'Show all annotations');
+              this._graphics.hideObjects(true);
+            } else {
+              useElement.setAttribute('xlink:href', '#ic-hideunhide');
+              e.currentTarget.setAttribute('tooltip-content', 'Hide all annotations');
+              this._graphics.hideObjects(false);
+            }
+          });
+        },
       },
       this._commonAction()
     );

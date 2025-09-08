@@ -458,6 +458,22 @@ class Ui {
     btnElement.className = `tie-btn-${menuName} ${cls('item')} ${menuType}`;
     btnElement.innerHTML = menuItemHtml;
 
+    if (menuName === 'hideunhide' || menuName === 'hideunhide-off') {
+      btnElement.style.display = 'inline-flex';
+      btnElement.style.alignItems = 'center';
+      btnElement.style.width = '128px';
+
+      const btnLabel = document.createElement('label');
+      const value = 'View or hide annotation(s)';
+
+      btnLabel.setAttribute('value', value);
+      btnLabel.innerText = 'Annotation ';
+      btnLabel.style.marginLeft = '8px';
+      btnLabel.style.cursor = 'pointer';
+
+      btnElement.appendChild(btnLabel);
+    }
+
     if (menuType === 'normal') {
       this._menuBarElement.appendChild(btnElement);
     } else {
@@ -551,6 +567,9 @@ class Ui {
    * @private
    */
   _addTooltipAttribute(element, tooltipName) {
+    if (tooltipName === 'hideunhide') {
+      tooltipName = 'Hide all annotations';
+    }
     element.setAttribute(
       'tooltip-content',
       this._locale.localize(tooltipName.replace(/^[a-z]/g, ($0) => $0.toUpperCase()))

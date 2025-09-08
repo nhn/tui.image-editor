@@ -1376,6 +1376,16 @@ class ImageEditor {
   }
 
   /**
+   * Hide or Unhide all added objects
+   * @param {boolean} yes - true for hide, false for unhide
+   * @example
+   * imageEditor.hideAllObjects(true);
+   */
+  hideAllObjects(yes) {
+    return this._graphics.hideObjects(yes);
+  }
+
+  /**
    * Register custom icons
    * @param {{iconType: string, pathValue: string}} infos - Infos to register icons
    * @example
