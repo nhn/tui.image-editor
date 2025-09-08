@@ -22,6 +22,7 @@ import Text from '@/ui/text';
 import Mask from '@/ui/mask';
 import Icon from '@/ui/icon';
 import Draw from '@/ui/draw';
+import Highlights from '@/ui/highlights';
 import Filter from '@/ui/filter';
 import History from '@/ui/history';
 import Locale from '@/ui/locale/locale';
@@ -36,6 +37,7 @@ const SUB_UI_COMPONENT = {
   Mask,
   Icon,
   Draw,
+  Highlights,
   Filter,
 };
 
@@ -255,6 +257,7 @@ class Ui {
           'flip',
           'rotate',
           'draw',
+          'highlights',
           'shape',
           'icon',
           'text',
